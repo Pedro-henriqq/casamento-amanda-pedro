@@ -134,12 +134,8 @@ h2{font:300 clamp(38px,6.4vw,64px)/1.08 var(--serif);text-align:center;margin:0;
 .sc .kk{color:rgba(255,255,255,.8)}.sc h4{font:400 clamp(28px,3.6vw,38px)/1.15 var(--serif);margin:0 0 8px}.sc p{margin:0;max-width:30em;color:rgba(255,255,255,.92)}
 .sc .mono{position:absolute;top:22px;right:22px;width:44px;height:36px;margin:0;color:rgba(255,255,255,.75);z-index:1}
 /* local */
-.art{position:relative;isolation:isolate;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 110%,rgba(230,171,157,.45),transparent 60%),var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(106,33,49,.45);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px clamp(26px,5vw,44px)}
-.art .fl.top{top:0;left:50%;transform:translateX(-50%);width:112%}
-.art .fl.esq{width:22%}.art .fl.dir{width:19%}
-.art>*:not(.fl){position:relative;z-index:1}
-.art b{font:400 clamp(36px,5vw,54px)/1.1 var(--script);color:var(--brown)}
-.art span{font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--wine)}
+.art{border-radius:28px;overflow:hidden;aspect-ratio:1103/1426;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(106,33,49,.45)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
 .rows{display:grid;gap:0}
 .row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}.row:first-child{border:0;padding-top:0}
 .row .ic{font-size:26px;color:var(--terra);margin-top:4px}.row p{margin:0}.row .v{font:500 clamp(21px,2.6vw,25px)/1.35 var(--serif);color:var(--wine)}.row .s{color:var(--soft)}
@@ -327,12 +323,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
 <section class="sec rv" id="datas">
   <div class="head"><h2>Data e local</h2><p class="subt">Tudo o que você precisa para estar conosco</p><div class="rule"></div></div>
   <div class="two">
-    <div class="art" aria-hidden="true">
-      <img class="fl top" src="img/flores-topo.webp" width="767" height="322" alt="" loading="lazy" decoding="async">
-      <img class="fl esq" src="img/flores-esq.webp" width="186" height="424" alt="" loading="lazy" decoding="async">
-      <img class="fl dir" src="img/flores-dir.webp" width="153" height="414" alt="" loading="lazy" decoding="async">
-      <b>17 · 10 · 2027</b><span>Domingo · 15h</span>
-    </div>
+    <div class="art"><img src="img/local.webp" width="900" height="1164" alt="Aquarela do Vale Verde – Espaço ACQUA: deck de madeira sobre o lago com cadeiras, arco de flores e varal de luzes" loading="lazy" decoding="async"></div>
     <div class="soft">
       <p class="kk">A celebração</p><h3>Cerimônia e festa</h3>
       <div class="rows">
