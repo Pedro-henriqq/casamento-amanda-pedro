@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light;--cream:#faf5ec;--paper:#f3eadb;--terra:#b8643f;--caramel:#c28a52;--blush:#e8b9b0;--rose:#b5646a;--wine:#6e1f33;--olive:#6b7345;--gold:#a9894f;--ink:#3b2a2a;
 --serif:"Cormorant Garamond",Georgia,serif;--script:"Great Vibes","Snell Roundhand",cursive;--sans:Jost,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:hidden}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.7 var(--sans);background-image:radial-gradient(rgba(169,137,79,.07) 1px,transparent 1px);background-size:5px 5px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--wine);margin:0}
@@ -33,7 +33,7 @@ section{padding:84px 22px;max-width:1040px;margin:auto;position:relative}
 .env .back,.env .front{position:absolute;inset:0;background:linear-gradient(135deg,#f6ecd9,#ecdcc0);border-radius:3px}
 .env .card{position:absolute;left:7%;right:7%;top:6%;bottom:8%;background:#fffdf8;border:1px solid #e3d4b6;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.2s .7s cubic-bezier(.3,.7,.2,1);z-index:2;font-family:var(--serif);color:var(--wine);text-align:center}
 .env .card b{font:400 34px var(--script);color:var(--rose)}
-.env .front{z-index:3;background:linear-gradient(135deg,transparent 50%,#e9d8b8 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#e9d8b8 50%) right/50% 100% no-repeat,linear-gradient(0deg,#f1e4cb 50%,transparent 50%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .front{z-index:3;background:linear-gradient(160deg,#f3e7cf,#e8d6b2);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
 .env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#efe1c6,#e4d1ac);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s .25s ease-in-out,z-index 0s .5s;z-index:5}
 .seal{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;z-index:6;background:radial-gradient(circle at 35% 30%,#c9ab6c,#8e6f35);color:#fbf1d7;display:flex;align-items:center;justify-content:center;font:italic 22px var(--serif);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.12);transition:.5s}
 .env.open .seal{opacity:0;transform:translateY(-30px) scale(.7)}
