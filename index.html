@@ -164,7 +164,7 @@ form.g{display:grid;gap:16px}
 #modal .box{max-width:560px;max-height:85vh;overflow:auto;background:var(--paper);border-radius:24px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
 #modal p{white-space:pre-wrap;overflow-wrap:anywhere}
 /* traje */
-.crowd{max-width:980px;margin:clamp(20px,4vw,50px) auto 0;position:relative;z-index:1}.crowd svg{display:block;width:100%;height:auto;margin-bottom:-8px}
+.crowd{max-width:980px;margin:clamp(20px,4vw,50px) auto 0;position:relative;z-index:1}.crowd img{display:block;width:100%;height:auto;margin-bottom:-6px}
 .dresscard{position:relative;isolation:isolate;overflow:hidden;max-width:980px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:clamp(26px,5vw,50px);text-align:center;box-shadow:0 30px 60px -40px rgba(106,33,49,.45)}
 .dresscard>.fl{opacity:.85}.dresscard>.fl.esq{width:clamp(60px,10vw,120px)}.dresscard>.fl.dir{width:clamp(54px,9vw,108px)}
 .dresscard>*:not(.fl){position:relative;z-index:1}
@@ -381,7 +381,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
 
 <section class="sec rv" id="vestir" style="padding-bottom:0">
   <div class="head" style="margin-bottom:0"><h2>O que vestir</h2><p class="subt">Para todos se sentirem elegantes e confortáveis</p><div class="rule"></div></div>
-  <div class="crowd" id="crowd" aria-hidden="true"></div>
+  <div class="crowd"><img src="img/convidados.webp" width="1237" height="393" alt="Ilustração de convidados em trajes formais: vestidos longos em tons pastel e ternos marinho, preto e verde-oliva" loading="lazy" decoding="async"></div>
   <div class="dresscard">
     <img class="fl esq" src="img/flores-esq.webp" width="186" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="fl dir" src="img/flores-dir.webp" width="153" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -520,22 +520,6 @@ const clean=s=>s.replace(/\s+/g," ").trim(),hasLink=s=>/https?:|www\.|\.(com|net
 const say=(e,t,err)=>{e.textContent=t;e.className="msg"+(err?" err":"")};
 const throttle=(k,ms)=>{const n=Date.now();let l=0;try{l=+localStorage.getItem(k)||0}catch(e){}if(n-l<ms)return false;try{localStorage.setItem(k,n)}catch(e){}return true};
 
-/* ---------- convidados em aquarela (traje) ---------- */
-const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
-function crowd(){const sk=["#f3d2b8","#e0b08a","#b27a53","#85533a"],hr=["#2a1e1a","#4a3226","#1b1512","#6b4a2f","#c9a36a"],dr=["#e6ab9d","#b05f40","#646b4e","#b08468","#6a2131","#ebd5c4","#c98b7a"],su=["#3b241b","#6b3f2f","#646b4e","#4a3a33","#2f2a2a"],r=rnd(7);let g="";
-  for(let i=0;i<12;i++){const x=64+i*84,s=sk[Math.floor(r()*4)],hc=hr[Math.floor(r()*5)];
-    if(i%2===0){const hy=76+r()*16,c=dr[(i/2)%dr.length];
-      g+=`<ellipse cx="${x}" cy="${hy-2}" rx="17" ry="19" fill="${hc}"/><rect x="${x-4}" y="${hy+12}" width="8" height="16" fill="${s}"/>`+
-      `<path d="M${x-20} ${hy+30}Q${x-25} ${hy+70} ${x-13} ${hy+104}C${x-30} ${hy+170} ${x-46} ${hy+250} ${x-44} 400L${x+44} 400C${x+46} ${hy+250} ${x+30} ${hy+170} ${x+13} ${hy+104}Q${x+25} ${hy+70} ${x+20} ${hy+30}Z" fill="${c}"/>`+
-      `<path d="M${x-8} ${hy+120}Q${x-18} ${hy+250} ${x-24} 396M${x+8} ${hy+120}Q${x+18} ${hy+250} ${x+24} 396" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/>`+
-      `<path d="M${x-20} ${hy+34}Q${x-31} ${hy+80} ${x-24} ${hy+112}M${x+20} ${hy+34}Q${x+31} ${hy+80} ${x+24} ${hy+112}" stroke="${s}" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="${x}" cy="${hy}" r="14" fill="${s}"/>`}
-    else{const hy=84+r()*14,c=su[Math.floor(r()*5)];
-      g+=`<rect x="${x-4}" y="${hy+12}" width="8" height="16" fill="${s}"/><rect x="${x-23}" y="${hy+136}" width="20" height="${264-hy-136}" fill="${c}" opacity=".92"/><rect x="${x+3}" y="${hy+136}" width="20" height="${264-hy-136}" fill="${c}" opacity=".92"/>`+
-      `<path d="M${x-27} ${hy+30}L${x-24} ${hy+138}L${x+24} ${hy+138}L${x+27} ${hy+30}Q${x+14} ${hy+24} ${x+9} ${hy+28}L${x} ${hy+66}L${x-9} ${hy+28}Q${x-14} ${hy+24} ${x-27} ${hy+30}Z" fill="${c}"/><polygon points="${x-9},${hy+28} ${x+9},${hy+28} ${x},${hy+68}" fill="#fbf8f0"/>`+
-      `<path d="M${x-27} ${hy+32}L${x-34} ${hy+136}L${x-25} ${hy+138}L${x-22} ${hy+40}ZM${x+27} ${hy+32}L${x+34} ${hy+136}L${x+25} ${hy+138}L${x+22} ${hy+40}Z" fill="${c}"/>`+
-      `<circle cx="${x}" cy="${hy}" r="14" fill="${s}"/><ellipse cx="${x}" cy="${hy-7}" rx="15" ry="9" fill="${hc}"/>`}}
-  return `<svg viewBox="0 0 1100 405"><defs><filter id="wcc" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".5"/></filter></defs><g filter="url(#wcc)">${g}</g></svg>`}
-
 /* ---------- convidado do link (#nome-do-convidado) ---------- */
 const hash=decodeURIComponent(location.hash.slice(1)).toLowerCase();
 const guest={slug:"",nome:""};
@@ -598,7 +582,7 @@ function drawStory(){$("#storyTxt").textContent=CFG.historia;const box=$("#stack
 function stackFx(){cards.forEach((c,i)=>{const n=cards[i+1];if(!n){c.style.transform="";c.style.filter="";return}
   const top=parseFloat(getComputedStyle(c).top)||0,gap=n.getBoundingClientRect().top-top,h=c.offsetHeight,f=Math.min(1,Math.max(0,(h-gap)/h));
   c.style.transform=f?`scale(${(1-.06*f).toFixed(3)})`:"";c.style.filter=f?`brightness(${(1-.28*f).toFixed(3)})`:""})}
-function drawDress(){const v=CFG.vestir;$("#crowd").innerHTML=crowd();$("#dressT").textContent=v.titulo;const box=$("#dressCols");box.textContent="";
+function drawDress(){const v=CFG.vestir;$("#dressT").textContent=v.titulo;const box=$("#dressCols");box.textContent="";
   [["Homens",v.homens,v.evitarHomens],["Mulheres",v.mulheres,v.evitarMulheres]].forEach(([t,x,cols])=>{if(!x&&!cols.length)return;const c=el("div",{},el("h4",{text:t}));if(x)c.append(el("p",{text:x}));
     if(cols.length){const d=el("div",{class:"dots","aria-label":"Cores a evitar"});cols.forEach(k=>{const i=el("i");i.style.background=/^#[0-9a-f]{3,8}$/i.test(k)?k:"#ccc";d.append(i)});c.append(el("p",{text:"Cores a evitar"}),d)}box.append(c)});
   if(!box.children.length)box.style.display="none"}
