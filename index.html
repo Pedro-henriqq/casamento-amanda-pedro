@@ -509,7 +509,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
   <button type="button" id="mPrev" aria-label="Faixa anterior"><svg class="ic"><use href="#m-prev"/></svg></button>
   <button type="button" class="main" id="mPlay" aria-label="Tocar música"><svg class="ic"><use href="#m-play"/></svg></button>
   <button type="button" id="mNext" aria-label="Próxima faixa"><svg class="ic"><use href="#m-next"/></svg></button>
-  <span class="tn" id="mName">Jardim</span>
+  <span class="tn" id="mName">Love You</span>
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Mensagem"><div class="box"><b id="moN" style="display:block;font:500 24px var(--serif);color:var(--wine);margin-bottom:10px"></b><p id="moT"></p><button class="btn o" id="moX" type="button">Fechar</button></div></div>
 
@@ -585,17 +585,19 @@ $$("input[name=pres]").forEach(r=>r.addEventListener("change",togglePes));
 $$(".prazo").forEach(e=>e.textContent=CFG.prazo);$$(".prazoLongo").forEach(e=>e.textContent=CFG.prazoLongo);$("#maps").href=CFG.maps;
 drawSeat();
 
-/* ---------- música (sintetizada, sem arquivo) ---------- */
-const AC=window.AudioContext||window.webkitAudioContext,TR=[{n:"Jardim",r:60,p:[[0,4,7],[9,0,4],[5,9,0],[7,11,2]]},{n:"Aurora",r:62,p:[[0,4,7],[7,11,2],[9,0,4],[5,9,0]]},{n:"Altar",r:65,p:[[0,4,7],[5,9,0],[9,0,4],[7,11,2]]}];
-const M={ctx:null,on:false,i:0,n:0,t:0},hz=m=>440*2**((m-69)/12);
+/* ---------- música (faixa com src = arquivo de áudio; demais sintetizadas) ---------- */
+const AC=window.AudioContext||window.webkitAudioContext,TR=[{n:"Love You",src:"audio/musica-1.mp3",r:60,p:[[0,4,7],[9,0,4],[5,9,0],[7,11,2]]},{n:"Aurora",r:62,p:[[0,4,7],[7,11,2],[9,0,4],[5,9,0]]},{n:"Altar",r:65,p:[[0,4,7],[5,9,0],[9,0,4],[7,11,2]]}];
+const M={ctx:null,on:false,i:0,n:0,t:0,au:new Audio()},hz=m=>440*2**((m-69)/12);
+M.au.loop=true;M.au.preload="none";M.au.onerror=()=>{const tr=TR[M.i];if(tr.src&&M.au.src.endsWith(tr.src)){tr.src=null;if(M.on){M.on=false;play()}}};
 function tone(f,t,g,d,a,ty){const c=M.ctx,o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(M.bus);o.start(t);o.stop(t+d+.1)}
 function step(){try{const tr=TR[M.i],ch=tr.p[Math.floor(M.n/8)%4],t=M.ctx.currentTime+.05;
   if(M.n%8===0)ch.forEach(s=>tone(hz(tr.r-12+s),t,.05,6.4,1.6,"triangle"));
   const s=ch[Math.floor(Math.random()*3)]+(Math.random()<.5?12:24);tone(hz(tr.r+s),t,.07,2.6,.02,"sine");tone(hz(tr.r+s)*2,t,.018,1.3,.02,"sine");M.n++}catch(e){}}
 function musicUi(){$("#mPlay").innerHTML=`<svg class="ic"><use href="#m-${M.on?"pause":"play"}"/></svg>`;$("#mPlay").setAttribute("aria-label",M.on?"Pausar música":"Tocar música");$("#mName").textContent=TR[M.i].n}
-function play(){if(!AC||M.on)return;try{if(!M.ctx){const c=M.ctx=new AC(),lp=c.createBiquadFilter(),dl=c.createDelay(),fb=c.createGain();M.bus=c.createGain();M.bus.gain.value=.6;lp.type="lowpass";lp.frequency.value=2200;dl.delayTime.value=.42;fb.gain.value=.38;M.bus.connect(lp);lp.connect(c.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(c.destination)}
+function play(){if(M.on)return;const tr=TR[M.i];if(tr.src){M.on=true;if(!M.au.src.endsWith(tr.src))M.au.src=tr.src;M.au.play().catch(e=>{if(e&&e.name==="NotAllowedError"){M.on=false;musicUi()}});musicUi();return}
+  if(!AC)return;try{if(!M.ctx){const c=M.ctx=new AC(),lp=c.createBiquadFilter(),dl=c.createDelay(),fb=c.createGain();M.bus=c.createGain();M.bus.gain.value=.6;lp.type="lowpass";lp.frequency.value=2200;dl.delayTime.value=.42;fb.gain.value=.38;M.bus.connect(lp);lp.connect(c.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(c.destination)}
   M.ctx.resume();M.on=true;M.n=0;clearInterval(M.t);M.t=setInterval(step,650);step()}catch(e){M.on=false}musicUi()}
-function pause(){clearInterval(M.t);M.on=false;try{M.ctx&&M.ctx.suspend()}catch(e){}musicUi()}
+function pause(){clearInterval(M.t);M.on=false;M.au.pause();try{M.ctx&&M.ctx.suspend()}catch(e){}musicUi()}
 $("#mPlay").onclick=()=>M.on?pause():play();
 const skip=d=>{M.i=(M.i+d+TR.length)%TR.length;M.n=0;if(M.on){pause();play()}else musicUi()};$("#mPrev").onclick=()=>skip(-1);$("#mNext").onclick=()=>skip(1);
 
