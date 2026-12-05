@@ -199,7 +199,7 @@ form.g{display:grid;gap:16px}
 /* prepare e infos */
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px) clamp(24px,5vw,60px)}
 .item{display:flex;gap:16px;align-items:flex-start}.item .ic{font-size:28px;color:var(--terra);margin-top:3px}.item b{display:block;font:500 clamp(20px,2.4vw,24px)/1.3 var(--serif);color:var(--wine)}.item p{margin:2px 0 0;color:var(--soft)}
-.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,34px)}.info .item{flex-direction:column;gap:10px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px)}.info .item{flex-direction:column;gap:10px}
 .hot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
 /* galeria */
 .pols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(16px,3vw,34px);padding:10px}
@@ -536,8 +536,7 @@ const CFG={
   info:[
     {i:"pin",t:"Endereço",x:"Vale Verde – Espaço ACQUA, Rua Adelino Strasi, 04 – Jardim Brasil, Várzea Paulista – SP."},
     {i:"cal",t:"Data e horário",x:"Domingo, 17 de outubro de 2027, às 15h30."},
-    {i:"car",t:"Estacionamento",x:"Informações em breve."},
-    {i:"bed",t:"Hospedagem",x:"Indicações de hotéis em breve."}],
+    {i:"car",t:"Estacionamento",x:"Informações em breve."}],
   hoteis:[], /* ex.: {t:"Hotel X",x:"5 km do local",url:"https://..."} */
   galeria:[], /* ex.: "fotos/foto1.jpg", "fotos/foto2.jpg" */
   presentes:[ /* {t:"Jogo de panelas",v:"R$ 300",url:"https://..."} */
