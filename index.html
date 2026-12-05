@@ -586,7 +586,7 @@ $$(".prazo").forEach(e=>e.textContent=CFG.prazo);$$(".prazoLongo").forEach(e=>e.
 drawSeat();
 
 /* ---------- música (faixa com src = arquivo de áudio; demais sintetizadas) ---------- */
-const AC=window.AudioContext||window.webkitAudioContext,TR=[{n:"In My Blood",src:"audio/in-my-blood.mp3",r:60,p:[[0,4,7],[9,0,4],[5,9,0],[7,11,2]]},{n:"Aurora",r:62,p:[[0,4,7],[7,11,2],[9,0,4],[5,9,0]]},{n:"Altar",r:65,p:[[0,4,7],[5,9,0],[9,0,4],[7,11,2]]}];
+const AC=window.AudioContext||window.webkitAudioContext,TR=[{n:"In My Blood",src:"audio/musica-1.mp3",r:60,p:[[0,4,7],[9,0,4],[5,9,0],[7,11,2]]},{n:"Aurora",r:62,p:[[0,4,7],[7,11,2],[9,0,4],[5,9,0]]},{n:"Altar",r:65,p:[[0,4,7],[5,9,0],[9,0,4],[7,11,2]]}];
 const M={ctx:null,on:false,i:0,n:0,t:0,au:new Audio()},hz=m=>440*2**((m-69)/12);
 M.au.loop=true;M.au.preload="none";M.au.onerror=()=>{const tr=TR[M.i];if(tr.src&&M.au.src.endsWith(tr.src)){tr.src=null;if(M.on){M.on=false;play()}}};
 function tone(f,t,g,d,a,ty){const c=M.ctx,o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(M.bus);o.start(t);o.stop(t+d+.1)}
