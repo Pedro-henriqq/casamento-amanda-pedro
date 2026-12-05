@@ -149,6 +149,8 @@ form.g{display:grid;gap:16px}
 .opt input{position:absolute;opacity:0;pointer-events:none}.opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:#fff}.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 .seatbox{text-align:center}.seatbox .mono{margin-bottom:6px}
 .seatbox .who{margin:6px 0 16px}.seatbox p{margin:0}
+.mural-l{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,32px);max-width:760px;margin:0 auto}
+#mBtn{justify-self:center;width:100%;max-width:340px;padding:0 20px;white-space:nowrap}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .note{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--blush);border-radius:20px;padding:18px}
 .note .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -366,7 +368,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
 
 <section class="sec band rv" id="mural">
   <div class="head"><h2>Deixe uma mensagem</h2><p class="subt">Um cantinho para guardarmos carinho e boas lembranças deste capítulo</p><div class="rule"></div></div>
-  <div class="two" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+  <div class="mural-l">
     <form class="soft g" id="mForm" novalidate autocomplete="off">
       <h3 style="margin:0">Escreva para nós</h3>
       <div><label for="mNome">Nome</label><input id="mNome" maxlength="60" autocomplete="name"></div>
