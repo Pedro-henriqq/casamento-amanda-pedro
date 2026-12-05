@@ -149,6 +149,8 @@ form.g{display:grid;gap:16px}
 .opt input{position:absolute;opacity:0;pointer-events:none}.opt:has(input:checked){background:var(--btn);border-color:var(--btn);color:#fff}.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 .seatbox{text-align:center}.seatbox .mono{margin-bottom:6px}
 .seatbox .who{margin:6px 0 16px}.seatbox p{margin:0}
+.mural-l{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,32px);max-width:760px;margin:0 auto}
+#mBtn{justify-self:center;width:100%;max-width:340px;padding:0 20px;white-space:nowrap}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .note{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--blush);border-radius:20px;padding:18px}
 .note .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -351,7 +353,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
       <p class="kk">A celebração</p><h3>Cerimônia e festa</h3>
       <div class="rows">
         <div class="row"><svg class="ic"><use href="#i-cal"/></svg><div><p class="v">Domingo, 17 de outubro de 2027</p><p class="s">Várzea Paulista, SP</p></div></div>
-        <div class="row"><svg class="ic"><use href="#i-clock"/></svg><div><p class="v">15h</p><p class="s">Pedimos que chegue com antecedência</p></div></div>
+        <div class="row"><svg class="ic"><use href="#i-clock"/></svg><div><p class="v">15h30</p><p class="s">Pedimos que chegue com antecedência</p></div></div>
         <div class="row"><svg class="ic"><use href="#i-pin"/></svg><div><p class="v">Vale Verde – Espaço ACQUA</p><p class="s">Rua Adelino Strasi, 04 – Jardim Brasil<br>Várzea Paulista – SP</p></div></div>
       </div>
       <p class="kk" style="margin-top:20px">Programação</p>
@@ -368,7 +370,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
       <svg class="mono" aria-hidden="true"><use href="#ap"/></svg>
       <p class="kk seatT">Lugar reservado para</p>
       <p class="who seatN">você</p>
-      <p>Domingo, 17 de outubro de 2027 · 15h</p>
+      <p>Domingo, 17 de outubro de 2027 · 15h30</p>
       <p class="kk" style="margin-top:14px">Prazo: <span class="prazo"></span></p>
     </div>
     <form class="soft g" id="form" novalidate autocomplete="off">
@@ -389,7 +391,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
 
 <section class="sec band rv" id="mural">
   <div class="head"><h2>Deixe uma mensagem</h2><p class="subt">Um cantinho para guardarmos carinho e boas lembranças deste capítulo</p><div class="rule"></div></div>
-  <div class="two" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+  <div class="mural-l">
     <form class="soft g" id="mForm" novalidate autocomplete="off">
       <h3 style="margin:0">Escreva para nós</h3>
       <div><label for="mNome">Nome</label><input id="mNome" maxlength="60" autocomplete="name"></div>
@@ -514,7 +516,7 @@ table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;paddin
 <script>
 /* ===== CONTEÚDO EDITÁVEL: altere apenas este bloco ===== */
 const CFG={
-  data:"2027-10-17T15:00:00-03:00",
+  data:"2027-10-17T15:30:00-03:00",
   prazo:"17/08",prazoLongo:"17 de agosto de 2027",
   maps:"https://www.google.com/maps/search/?api=1&query=Vale+Verde+Espa%C3%A7o+ACQUA+Rua+Adelino+Strasi+04+Jardim+Brasil+V%C3%A1rzea+Paulista+SP",
   maxGuests:4, /* acompanhantes além do convidado */
@@ -524,17 +526,17 @@ const CFG={
     {k:"Cena 2",t:"Nossos momentos especiais",x:"Viagens, descobertas e memórias que construímos juntos.",img:""},
     {k:"Cena 3",t:"O pedido",x:"O dia em que decidimos caminhar juntos.",img:""},
     {k:"Cena 4",t:"O caminho até o altar",x:"A decisão e a espera por este grande dia.",img:""}],
-  sched:[{h:"15h",t:"Cerimônia"}], /* adicione: {h:"16h",t:"Recepção"} */
+  sched:[{h:"15h30",t:"Cerimônia"}], /* adicione: {h:"16h",t:"Recepção"} */
   prepare:[
     {i:"check",t:"Confirme sua presença",x:"Responda até o prazo, aqui mesmo no site."},
-    {i:"clock",t:"Chegue com antecedência",x:"A cerimônia começa às 15h."},
+    {i:"clock",t:"Chegue com antecedência",x:"A cerimônia começa às 15h30."},
     {i:"phone",t:"Silencie o celular",x:"Durante a cerimônia, vamos viver o momento juntos."},
     {i:"cam",t:"Respeite o espaço de quem fotografa",x:"Assim todos aparecem bem nas lembranças."},
     {i:"users",t:"Confira os acompanhantes",x:"Cada convite permite até 4 acompanhantes."},
     {i:"heart",t:"Aproveite cada momento",x:"O mais importante é ter você com a gente."}],
   info:[
     {i:"pin",t:"Endereço",x:"Vale Verde – Espaço ACQUA, Rua Adelino Strasi, 04 – Jardim Brasil, Várzea Paulista – SP."},
-    {i:"cal",t:"Data e horário",x:"Domingo, 17 de outubro de 2027, às 15h."},
+    {i:"cal",t:"Data e horário",x:"Domingo, 17 de outubro de 2027, às 15h30."},
     {i:"car",t:"Estacionamento",x:"Informações em breve."},
     {i:"bed",t:"Hospedagem",x:"Indicações de hotéis em breve."}],
   hoteis:[], /* ex.: {t:"Hotel X",x:"5 km do local",url:"https://..."} */
@@ -544,8 +546,8 @@ const CFG={
     {t:"Presente em dinheiro",v:"Informações em breve.",url:""}],
   faq:[
     {q:"Como confirmo minha presença?",a:"Na seção “Confirme sua presença” deste site, até 17 de agosto de 2027."},
-    {q:"Onde e quando será a celebração?",a:"Domingo, 17 de outubro de 2027, às 15h, no Vale Verde – Espaço ACQUA, Rua Adelino Strasi, 04 – Jardim Brasil, Várzea Paulista – SP."},
-    {q:"Qual o horário de chegada?",a:"A cerimônia começa às 15h. Sugerimos chegar com antecedência."},
+    {q:"Onde e quando será a celebração?",a:"Domingo, 17 de outubro de 2027, às 15h30, no Vale Verde – Espaço ACQUA, Rua Adelino Strasi, 04 – Jardim Brasil, Várzea Paulista – SP."},
+    {q:"Qual o horário de chegada?",a:"A cerimônia começa às 15h30. Sugerimos chegar com antecedência."},
     {q:"Existe estacionamento?",a:"Informação a ser confirmada pelos noivos."},
     {q:"Posso levar acompanhantes?",a:"Sim, até 4 acompanhantes. Na confirmação, escolha quantas pessoas virão contando você."},
     {q:"Como chego ao local?",a:"Use o botão “Como chegar” na seção Data e local para abrir o endereço no Google Maps."},
